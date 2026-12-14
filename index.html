@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meu Livro Novo</title>
-<meta name="claude:search" content="Site de uma página para um projeto de distribuição de livros de autores independentes. Mostra a apresentação do projeto, um espaço para vídeo, como funciona em três etapas e contato. Visual editorial em branco com vermelho carmim e azul, com ilustração de livros. Landing page, site institucional.">
+<meta name="claude:search" content="Site de uma página para um projeto de distribuição de livros de autores independentes. Mostra a apresentação do projeto, um espaço para vídeo, como funciona em três etapas e um convite para conhecer a editora do grupo. Visual editorial em branco com vermelho carmim e azul, com ilustração de livros. Landing page, site institucional.">
 <meta name="description" content="Meu Livro Novo faz parte do Grupo Formar e é o braço de distribuição de obras escritas por autores independentes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
@@ -69,11 +69,9 @@ section{padding-block:clamp(56px,8vw,96px)}
 .cta{background:var(--red);color:#fff}
 .cta .w{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,5vw,64px);align-items:center}
 .cta p{color:#ffe1e3;margin-top:16px;font-size:18px}
-.card{background:#fff;color:#10131a;border-radius:10px;padding:28px}
-.card dt{font:600 13px/1.4 system-ui,sans-serif;color:#6a7080;margin-top:14px}
-.card dt:first-child{margin-top:0}
-.card dd{margin:2px 0 0}
-.card .btn{margin-top:22px}
+.btn.w2{background:#fff;color:#c1121f}
+.cta .w>div:last-child{justify-self:end}
+@media(max-width:860px){.cta .w>div:last-child{justify-self:start}}
 
 footer{padding-block:32px;font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
 footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -100,7 +98,7 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
    <a href="#projeto">O projeto</a>
    <a href="#video">Vídeo</a>
    <a href="#como">Como funciona</a>
-   <a class="btn" href="#contato">Fale conosco</a>
+   <a class="btn" href="#contato">Editora Formar</a>
   </nav>
  </div>
 </header>
@@ -173,20 +171,16 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
  <section class="cta" id="contato">
   <div class="w">
    <div>
-    <h2>A loja dos nossos autores está chegando</h2>
-    <p>Estamos preparando a vitrine com os livros dos autores. Enquanto isso, fale com a gente para saber como fazer parte.</p>
+    <h2>Conheça também a Editora Formar</h2>
+    <p>O Meu Livro Novo faz parte do Grupo Formar. Visite o site da Editora Formar e conheça mais sobre o trabalho do grupo.</p>
    </div>
-   <dl class="card">
-    <dt>E-mail</dt><dd><a href="mailto:arte@grupoformar.com.br">arte@grupoformar.com.br</a></dd>
-    <dt>Endereço</dt><dd>Av. A B, 506, Manoel Plaza<br>Serra, ES, 29160-450</dd>
-    <dd><a class="btn" href="mailto:arte@grupoformar.com.br?subject=Quero%20publicar%20no%20Meu%20Livro%20Novo">Enviar mensagem</a></dd>
-   </dl>
+   <div><a class="btn w2" href="https://www.editoraformar.com.br" target="_blank" rel="noopener">Visitar editoraformar.com.br</a></div>
   </div>
  </section>
 </main>
 
 <footer>
- <div class="w"><span>© 2026 Meu Livro Novo</span><span>Uma empresa do Grupo Formar</span></div>
+ <div class="w"><span>© 2026 Meu Livro Novo · Uma empresa do Grupo Formar</span><span>Contato: <a href="mailto:arte@grupoformar.com.br">arte@grupoformar.com.br</a></span></div>
 </footer>
 
 </body>
