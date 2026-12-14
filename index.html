@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meu Livro Novo</title>
-<meta name="claude:search" content="Site de uma página para um projeto de distribuição de livros de autores independentes. Mostra a apresentação do projeto, um espaço para vídeo, como funciona em três etapas e um convite para conhecer a editora do grupo. Visual editorial em branco com vermelho carmim e azul, com ilustração de livros. Landing page, site institucional.">
+<meta name="claude:search" content="Site de uma página para um projeto de distribuição de livros de autores independentes. Mostra a apresentação do projeto, um espaço para vídeo, como funciona em três etapas e formulário de contato e um convite para conhecer a editora do grupo. Visual editorial em branco com vermelho carmim e azul, com ilustração de livros. Landing page, site institucional.">
 <meta name="description" content="Meu Livro Novo faz parte do Grupo Formar e é o braço de distribuição de obras escritas por autores independentes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
  --bg:light-dark(#ffffff,#0f1217);--alt:light-dark(#f3f5f8,#161a22);--ink:light-dark(#10131a,#eef0f4);--soft:light-dark(#4b5263,#aab1c0);
- --red:light-dark(#c1121f,#ff5a63);--blue:#0b4f8a;--line:light-dark(#e2e5ea,#272c37)}
+ --red:light-dark(#d3202c,#ff5a63);--blue:#04226b;--line:light-dark(#e2e5ea,#272c37)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -31,21 +31,22 @@ p{margin:0}
 header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header .w{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:20px}
-.logo b{color:var(--red)}
-.logo svg{flex:none}
+.logo img{height:24px;display:block}
+:root[data-theme=dark] .logo img{filter:brightness(0) invert(1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo img{filter:brightness(0) invert(1)}}
 nav{display:flex;align-items:center;gap:26px;font-size:15px}
 nav a{text-decoration:none;color:var(--soft)}
 nav a:hover{color:var(--red)}
 nav .btn{color:#fff;min-height:42px;padding:0 18px}
 
-.hero{background:var(--blue);color:#fff}
+.hero{background:linear-gradient(90deg,rgba(4,34,107,.96) 0%,rgba(4,34,107,.82) 55%,rgba(4,34,107,.55) 100%),url(img/fundo.jpg) center/cover;color:#fff}
 .hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,64px);align-items:center;padding-block:clamp(48px,7vw,88px)}
 .kick{font-size:15px;color:#bcd3ea;margin-bottom:14px}
 .hero h1{margin-bottom:20px}
 .hero p.l{font-size:19px;color:#dbe6f2;max-width:34em;margin-bottom:30px}
 .hero .a{display:flex;gap:12px;flex-wrap:wrap}
 .hero .o{color:#fff;box-shadow:inset 0 0 0 2px #fff}
-.hero svg{width:100%;height:auto;display:block}
+.hero .book{width:100%;max-width:560px;justify-self:center;display:block;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
 
 section{padding-block:clamp(56px,8vw,96px)}
 .vid{background:var(--alt)}
@@ -66,6 +67,15 @@ section{padding-block:clamp(56px,8vw,96px)}
 .steps h3{font-size:21px;margin:14px 0 8px}
 .steps li p{color:var(--soft);font-size:16px}
 
+.form .w{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px)}
+.form p{color:var(--soft);margin-top:16px}
+.form .mail a{color:var(--red)}
+form{display:grid;gap:16px;background:var(--alt);border:1px solid var(--line);border-radius:10px;padding:clamp(20px,3vw,32px)}
+label{display:grid;gap:6px;font:600 14px/1.3 system-ui,sans-serif}
+input,textarea{font:16px/1.4 system-ui,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-height:48px}
+input:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(--blue) 40%,transparent);border-color:var(--blue)}
+form .btn{border:0;cursor:pointer;justify-self:start}
+.ok{font:14px system-ui,sans-serif;color:var(--soft)}
 .cta{background:var(--red);color:#fff}
 .cta .w{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,5vw,64px);align-items:center}
 .cta p{color:#ffe1e3;margin-top:16px;font-size:18px}
@@ -78,7 +88,7 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 @media(max-width:860px){
  nav a:not(.btn){display:none}
- .hero .w,.vid .w,.about .w,.cta .w{grid-template-columns:minmax(0,1fr)}
+ .hero .w,.vid .w,.about .w,.cta .w,.form .w{grid-template-columns:minmax(0,1fr)}
  .steps ol{grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -86,19 +96,17 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </head>
 <body>
 
-<div class="note">Layout para aprovação: textos provisórios; o vídeo e as fotos do site atual entram na versão final</div>
+<div class="note">Layout para aprovação: textos provisórios; o vídeo do site atual entra na versão final</div>
 
 <header>
  <div class="w">
-  <a class="logo" href="#topo" aria-label="Meu Livro Novo">
-   <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="5" width="13" height="24" rx="2" fill="#c1121f"/><rect x="18" y="5" width="13" height="24" rx="2" fill="#0b4f8a"/><rect x="16" y="5" width="2" height="24" fill="#10131a"/></svg>
-   <span>Meu Livro <b>Novo</b></span>
-  </a>
+  <a class="logo" href="#topo"><img src="img/logo-home.png" alt="meulivronovo.com"></a>
   <nav>
    <a href="#projeto">O projeto</a>
    <a href="#video">Vídeo</a>
    <a href="#como">Como funciona</a>
-   <a class="btn" href="#contato">Editora Formar</a>
+   <a href="#contato">Editora Formar</a>
+   <a class="btn" href="#fale">Fale conosco</a>
   </nav>
  </div>
 </header>
@@ -112,24 +120,10 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <p class="l">O Meu Livro Novo é o braço de distribuição do Grupo Formar para obras escritas por autores independentes.</p>
     <div class="a">
      <a class="btn" href="#video">Assistir ao vídeo</a>
-     <a class="btn o" href="#contato">Quero publicar</a>
+     <a class="btn o" href="#fale">Quero publicar</a>
     </div>
    </div>
-   <svg viewBox="0 0 560 420" role="img" aria-label="Ilustração de livros em uma estante, um deles aberto">
-    <rect x="20" y="352" width="520" height="14" rx="3" fill="#08365e"/>
-    <rect x="40" y="150" width="46" height="202" rx="4" fill="#c1121f"/><rect x="48" y="180" width="30" height="4" fill="#ffd6d9"/><rect x="48" y="320" width="30" height="4" fill="#ffd6d9"/>
-    <rect x="90" y="120" width="38" height="232" rx="4" fill="#f4f1ea"/><rect x="97" y="150" width="24" height="60" rx="2" fill="#0b4f8a"/>
-    <rect x="132" y="170" width="52" height="182" rx="4" fill="#2b7bc0"/><rect x="140" y="200" width="36" height="4" fill="#fff"/><rect x="140" y="210" width="24" height="4" fill="#fff"/>
-    <rect x="188" y="140" width="34" height="212" rx="4" fill="#10131a"/><circle cx="205" cy="190" r="8" fill="#c1121f"/>
-    <g transform="rotate(12 250 352)"><rect x="228" y="160" width="40" height="192" rx="4" fill="#e9a23b"/><rect x="236" y="190" width="24" height="4" fill="#10131a"/></g>
-    <path d="M300 300 C340 280 390 280 420 296 C450 280 500 280 530 300 L530 340 C500 322 450 322 420 338 C390 322 340 322 300 340 Z" fill="#08365e"/>
-    <path d="M308 160 C345 140 390 142 420 160 L420 330 C390 312 345 310 308 330 Z" fill="#ffffff"/>
-    <path d="M420 160 C450 142 495 140 532 160 L532 330 C495 310 450 312 420 330 Z" fill="#f4f1ea"/>
-    <g stroke="#b8c2d0" stroke-width="3" stroke-linecap="round"><path d="M328 190 H400 M328 206 H396 M328 222 H402 M328 238 H384 M328 254 H398 M328 270 H390"/><path d="M440 190 H512 M440 206 H508 M440 222 H514 M440 238 H496"/></g>
-    <rect x="440" y="252" width="72" height="50" rx="3" fill="#c1121f"/>
-    <path d="M420 160 V330" stroke="#d5d9e0" stroke-width="2"/>
-    <g fill="#ffffff" opacity=".9"><circle cx="470" cy="70" r="5"/><circle cx="380" cy="96" r="3"/><circle cx="520" cy="112" r="3"/><path d="M430 40 l6 14 14 6 -14 6 -6 14 -6 -14 -14 -6 14 -6z"/></g>
-   </svg>
+   <img class="book" src="img/livro.png" alt="Livro aberto com o texto Seu Livro">
   </div>
  </section>
 
@@ -168,6 +162,24 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
  </section>
 
+ <section class="form" id="fale">
+  <div class="w">
+   <div>
+    <h2>Fale com a gente</h2>
+    <p>É autor e quer saber mais sobre o Meu Livro Novo? Envie sua mensagem e nossa equipe entra em contato.</p>
+    <p class="mail">Ou escreva para <a href="mailto:arte@grupoformar.com.br">arte@grupoformar.com.br</a></p>
+   </div>
+   <form id="f">
+    <label>Nome<input name="nome" autocomplete="name" required></label>
+    <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+    <label>Telefone / WhatsApp<input name="tel" type="tel" autocomplete="tel"></label>
+    <label>Sobre o seu livro<textarea name="msg" rows="4" placeholder="Título, gênero, se já está publicado..."></textarea></label>
+    <button class="btn" type="submit">Enviar mensagem</button>
+    <p class="ok" id="ok" hidden>Prévia: na versão final, esta mensagem será enviada à equipe.</p>
+   </form>
+  </div>
+ </section>
+
  <section class="cta" id="contato">
   <div class="w">
    <div>
@@ -182,6 +194,7 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <footer>
  <div class="w"><span>© 2026 Meu Livro Novo · Uma empresa do Grupo Formar</span><span>Contato: <a href="mailto:arte@grupoformar.com.br">arte@grupoformar.com.br</a></span></div>
 </footer>
+<script>{const f=document.getElementById("f");f.addEventListener("submit",e=>{e.preventDefault();document.getElementById("ok").hidden=false})}</script>
 
 </body>
 </html>
