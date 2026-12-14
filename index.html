@@ -3,196 +3,190 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Meu Livro Novo | Grupo Formar</title>
+<title>Meu Livro Novo</title>
+<meta name="claude:search" content="Site de uma página para um projeto de distribuição de livros de autores independentes. Mostra a apresentação do projeto, um espaço para vídeo, como funciona em três etapas e contato. Visual editorial em branco com vermelho carmim e azul, com ilustração de livros. Landing page, site institucional.">
 <meta name="description" content="Meu Livro Novo faz parte do Grupo Formar e é o braço de distribuição de obras escritas por autores independentes.">
-<link rel="icon" href="https://static.wixstatic.com/media/021c8d_2a34c991ee7d48a78b521849383dcd15~mv2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --ink:#1d2340; --ink-soft:#4a5070; --paper:#faf7f2; --card:#ffffff;
-    --accent:#e2683c; --accent-dark:#c4522a; --line:#e7e1d7;
-    --serif: Georgia, "Times New Roman", serif;
-    --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6}
-  a{color:inherit}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0f1217);--alt:light-dark(#f3f5f8,#161a22);--ink:light-dark(#10131a,#eef0f4);--soft:light-dark(#4b5263,#aab1c0);
+ --red:light-dark(#c1121f,#ff5a63);--blue:#0b4f8a;--line:light-dark(#e2e5ea,#272c37)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif;overflow-x:clip}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+h1,h2,h3{line-height:1.08;font-weight:700;margin:0}
+h1{font-size:clamp(36px,5.4vw,58px)}
+h2{font-size:clamp(30px,3.8vw,44px)}
+p{margin:0}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:6px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;font-size:16px}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.note{background:#fff3c4;color:#5a4300;font:600 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 16px}
 
-  /* Cabeçalho */
-  header{position:sticky;top:0;z-index:10;background:rgba(250,247,242,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-  header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
-  .logo img{height:48px;display:block}
-  nav a{text-decoration:none;margin-left:28px;font-size:15px;color:var(--ink-soft)}
-  nav a:hover{color:var(--accent)}
-  nav .btn{color:#fff}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:20px}
+.logo b{color:var(--red)}
+.logo svg{flex:none}
+nav{display:flex;align-items:center;gap:26px;font-size:15px}
+nav a{text-decoration:none;color:var(--soft)}
+nav a:hover{color:var(--red)}
+nav .btn{color:#fff;min-height:42px;padding:0 18px}
 
-  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:12px 24px;border-radius:999px;font-weight:600;font-size:15px;transition:background .2s}
-  .btn:hover{background:var(--accent-dark)}
-  .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
-  .btn.ghost:hover{background:var(--ink);color:#fff}
+.hero{background:var(--blue);color:#fff}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,64px);align-items:center;padding-block:clamp(48px,7vw,88px)}
+.kick{font-size:15px;color:#bcd3ea;margin-bottom:14px}
+.hero h1{margin-bottom:20px}
+.hero p.l{font-size:19px;color:#dbe6f2;max-width:34em;margin-bottom:30px}
+.hero .a{display:flex;gap:12px;flex-wrap:wrap}
+.hero .o{color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.hero svg{width:100%;height:auto;display:block}
 
-  /* Hero */
-  .hero{padding:88px 0 72px}
-  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
-  .eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:13px;font-weight:600;color:var(--accent)}
-  h1{font-family:var(--serif);font-size:clamp(38px,5vw,60px);line-height:1.1;margin:14px 0 20px;font-weight:700}
-  .lead{font-size:19px;color:var(--ink-soft);max-width:520px;margin-bottom:32px}
-  .hero .actions{display:flex;gap:14px;flex-wrap:wrap}
-  .hero-img{border-radius:20px;overflow:hidden;box-shadow:0 30px 60px -25px rgba(29,35,64,.35);background:#e9e3d8;aspect-ratio:4/5}
-  .hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+section{padding-block:clamp(56px,8vw,96px)}
+.vid{background:var(--alt)}
+.vid .w{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(24px,4vw,56px);align-items:center}
+.vid p{color:var(--soft);margin-top:16px}
+.frame{aspect-ratio:16/9;border-radius:10px;background:#10131a;display:grid;place-items:center;color:#aab1c0;font:15px/1.5 system-ui,sans-serif;text-align:center;position:relative;overflow:hidden}
+.frame i{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:var(--red);margin:0 auto 12px;font-style:normal}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 
-  section{padding:88px 0}
-  h2{font-family:var(--serif);font-size:clamp(30px,3.6vw,42px);line-height:1.2;margin:10px 0 18px}
-  .center{text-align:center}
-  .center p.sub{max-width:640px;margin:0 auto;color:var(--ink-soft);font-size:18px}
+.about .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+.about p{color:var(--soft);margin-top:18px}
+.about blockquote{margin:0;border-left:4px solid var(--red);padding:6px 0 6px 24px;font-size:clamp(22px,2.4vw,28px);line-height:1.35;align-self:center}
 
-  /* Vídeo */
-  .video{background:var(--ink);color:#fff}
-  .video .eyebrow{color:#f3a07f}
-  .video p.sub{color:#c9cce0}
-  .video-frame{margin:40px auto 0;max-width:920px;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#111530;display:flex;align-items:center;justify-content:center;border:1px dashed #4b527a}
-  .video-frame iframe{width:100%;height:100%;border:0}
-  .video-placeholder{color:#9aa0c3;text-align:center;font-size:15px;padding:24px}
+.steps{background:var(--alt)}
+.steps ol{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.steps li{background:var(--bg);padding:32px 28px}
+.steps li span{display:block;font-size:44px;font-weight:700;color:var(--red);line-height:1}
+.steps h3{font-size:21px;margin:14px 0 8px}
+.steps li p{color:var(--soft);font-size:16px}
 
-  /* Sobre */
-  .about .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
-  .about img{width:100%;border-radius:20px;display:block}
-  .about p{color:var(--ink-soft);font-size:17px;margin-bottom:16px}
+.cta{background:var(--red);color:#fff}
+.cta .w{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,5vw,64px);align-items:center}
+.cta p{color:#ffe1e3;margin-top:16px;font-size:18px}
+.card{background:#fff;color:#10131a;border-radius:10px;padding:28px}
+.card dt{font:600 13px/1.4 system-ui,sans-serif;color:#6a7080;margin-top:14px}
+.card dt:first-child{margin-top:0}
+.card dd{margin:2px 0 0}
+.card .btn{margin-top:22px}
 
-  /* Pilares */
-  .pillars{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
-  .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:32px 28px}
-  .card .num{font-family:var(--serif);font-size:34px;color:var(--accent);font-weight:700}
-  .card h3{font-size:19px;margin:10px 0 8px}
-  .card p{color:var(--ink-soft);font-size:15.5px}
+footer{padding-block:32px;font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
-  /* Em breve / contato */
-  .soon .box{background:linear-gradient(135deg,#1d2340 0%,#2e3766 100%);color:#fff;border-radius:24px;padding:64px 48px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
-  .soon h2{color:#fff}
-  .soon p{color:#c9cce0;font-size:17px}
-  .soon .contact{background:rgba(255,255,255,.07);border-radius:16px;padding:28px}
-  .soon .contact strong{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:#f3a07f;margin-bottom:4px}
-  .soon .contact div{margin-bottom:18px}
-  .soon .contact a{color:#fff}
-
-  footer{padding:40px 0;font-size:14px;color:var(--ink-soft)}
-  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
-  footer img{height:36px}
-
-  .note{background:#fff3cd;color:#664d03;font-size:13px;text-align:center;padding:8px 16px}
-
-  @media (max-width:860px){
-    nav a:not(.btn){display:none}
-    .hero .wrap,.about .wrap,.soon .box{grid-template-columns:1fr}
-    .grid{grid-template-columns:1fr}
-    .hero{padding:56px 0}
-    section{padding:64px 0}
-    .soon .box{padding:40px 28px}
-  }
+@media(max-width:860px){
+ nav a:not(.btn){display:none}
+ .hero .w,.vid .w,.about .w,.cta .w{grid-template-columns:minmax(0,1fr)}
+ .steps ol{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<div class="note">LAYOUT PARA APROVAÇÃO — textos, cores e vídeo ainda provisórios</div>
+<div class="note">Layout para aprovação: textos provisórios; o vídeo e as fotos do site atual entram na versão final</div>
 
 <header>
-  <div class="wrap">
-    <a class="logo" href="#topo"><img src="https://static.wixstatic.com/media/021c8d_2a34c991ee7d48a78b521849383dcd15~mv2.png" alt="Meu Livro Novo"></a>
-    <nav>
-      <a href="#projeto">O projeto</a>
-      <a href="#video">Vídeo</a>
-      <a href="#como-funciona">Como funciona</a>
-      <a class="btn" href="#contato">Fale conosco</a>
-    </nav>
-  </div>
+ <div class="w">
+  <a class="logo" href="#topo" aria-label="Meu Livro Novo">
+   <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="5" width="13" height="24" rx="2" fill="#c1121f"/><rect x="18" y="5" width="13" height="24" rx="2" fill="#0b4f8a"/><rect x="16" y="5" width="2" height="24" fill="#10131a"/></svg>
+   <span>Meu Livro <b>Novo</b></span>
+  </a>
+  <nav>
+   <a href="#projeto">O projeto</a>
+   <a href="#video">Vídeo</a>
+   <a href="#como">Como funciona</a>
+   <a class="btn" href="#contato">Fale conosco</a>
+  </nav>
+ </div>
 </header>
 
 <main id="topo">
-  <!-- HERO -->
-  <section class="hero">
-    <div class="wrap">
-      <div>
-        <span class="eyebrow">Um projeto do Grupo Formar</span>
-        <h1>Sua história merece chegar aos leitores.</h1>
-        <p class="lead">O Meu Livro Novo é o braço de distribuição do Grupo Formar dedicado a obras escritas por autores independentes.</p>
-        <div class="actions">
-          <a class="btn" href="#video">Assista ao vídeo</a>
-          <a class="btn ghost" href="#contato">Quero publicar</a>
-        </div>
-      </div>
-      <div class="hero-img">
-        <img src="https://static.wixstatic.com/media/021c8d_241351179ee84861ab0bf1d1e4c9be3c~mv2.png" alt="Livro Meu Livro Novo">
-      </div>
+ <section class="hero" style="padding:0">
+  <div class="w">
+   <div>
+    <p class="kick">Um projeto do Grupo Formar</p>
+    <h1>Sua história merece chegar aos leitores.</h1>
+    <p class="l">O Meu Livro Novo é o braço de distribuição do Grupo Formar para obras escritas por autores independentes.</p>
+    <div class="a">
+     <a class="btn" href="#video">Assistir ao vídeo</a>
+     <a class="btn o" href="#contato">Quero publicar</a>
     </div>
-  </section>
+   </div>
+   <svg viewBox="0 0 560 420" role="img" aria-label="Ilustração de livros em uma estante, um deles aberto">
+    <rect x="20" y="352" width="520" height="14" rx="3" fill="#08365e"/>
+    <rect x="40" y="150" width="46" height="202" rx="4" fill="#c1121f"/><rect x="48" y="180" width="30" height="4" fill="#ffd6d9"/><rect x="48" y="320" width="30" height="4" fill="#ffd6d9"/>
+    <rect x="90" y="120" width="38" height="232" rx="4" fill="#f4f1ea"/><rect x="97" y="150" width="24" height="60" rx="2" fill="#0b4f8a"/>
+    <rect x="132" y="170" width="52" height="182" rx="4" fill="#2b7bc0"/><rect x="140" y="200" width="36" height="4" fill="#fff"/><rect x="140" y="210" width="24" height="4" fill="#fff"/>
+    <rect x="188" y="140" width="34" height="212" rx="4" fill="#10131a"/><circle cx="205" cy="190" r="8" fill="#c1121f"/>
+    <g transform="rotate(12 250 352)"><rect x="228" y="160" width="40" height="192" rx="4" fill="#e9a23b"/><rect x="236" y="190" width="24" height="4" fill="#10131a"/></g>
+    <path d="M300 300 C340 280 390 280 420 296 C450 280 500 280 530 300 L530 340 C500 322 450 322 420 338 C390 322 340 322 300 340 Z" fill="#08365e"/>
+    <path d="M308 160 C345 140 390 142 420 160 L420 330 C390 312 345 310 308 330 Z" fill="#ffffff"/>
+    <path d="M420 160 C450 142 495 140 532 160 L532 330 C495 310 450 312 420 330 Z" fill="#f4f1ea"/>
+    <g stroke="#b8c2d0" stroke-width="3" stroke-linecap="round"><path d="M328 190 H400 M328 206 H396 M328 222 H402 M328 238 H384 M328 254 H398 M328 270 H390"/><path d="M440 190 H512 M440 206 H508 M440 222 H514 M440 238 H496"/></g>
+    <rect x="440" y="252" width="72" height="50" rx="3" fill="#c1121f"/>
+    <path d="M420 160 V330" stroke="#d5d9e0" stroke-width="2"/>
+    <g fill="#ffffff" opacity=".9"><circle cx="470" cy="70" r="5"/><circle cx="380" cy="96" r="3"/><circle cx="520" cy="112" r="3"/><path d="M430 40 l6 14 14 6 -14 6 -6 14 -6 -14 -14 -6 14 -6z"/></g>
+   </svg>
+  </div>
+ </section>
 
-  <!-- VÍDEO -->
-  <section class="video" id="video">
-    <div class="wrap center">
-      <span class="eyebrow">Conheça o projeto</span>
-      <h2>Veja como o Meu Livro Novo funciona</h2>
-      <p class="sub">Em poucos minutos, entenda como apoiamos autores independentes, do original ao leitor.</p>
-      <div class="video-frame">
-        <!-- Substituir pelo embed do vídeo que está no site atual, ex.:
-        <iframe src="https://www.youtube.com/embed/ID_DO_VIDEO" title="Meu Livro Novo" allowfullscreen></iframe> -->
-        <div class="video-placeholder">▶<br>Espaço do vídeo do site atual<br><small>(aguardando o link do vídeo)</small></div>
-      </div>
-    </div>
-  </section>
+ <section class="vid" id="video">
+  <div class="w">
+   <div>
+    <h2>Conheça o projeto em vídeo</h2>
+    <p>Entenda como o Meu Livro Novo apoia autores independentes, do original ao leitor.</p>
+   </div>
+   <div class="frame">
+    <!-- Vídeo do site atual: substituir por <iframe src="LINK_DO_VIDEO" title="Meu Livro Novo" allowfullscreen></iframe> -->
+    <div><i><svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true"><path d="M2 2 L24 15 L2 28 Z" fill="#fff"/></svg></i>Aqui entra o vídeo do site atual</div>
+   </div>
+  </div>
+ </section>
 
-  <!-- SOBRE -->
-  <section class="about" id="projeto">
-    <div class="wrap">
-      <img src="https://static.wixstatic.com/media/021c8d_6546e23a58be4321bdcf403a854a5525~mv2.webp" alt="Meu Livro Novo">
-      <div>
-        <span class="eyebrow">O projeto</span>
-        <h2>Uma casa para autores independentes</h2>
-        <p>O Meu Livro Novo faz parte do Grupo Formar e nasceu para ser o canal de distribuição de livros escritos por autores independentes.</p>
-        <p>Nosso objetivo é oferecer um caminho completo para quem escreve: estrutura, orientação e uma vitrine para que cada obra encontre seus leitores.</p>
-      </div>
-    </div>
-  </section>
+ <section class="about" id="projeto">
+  <div class="w">
+   <div>
+    <h2>Uma casa para autores independentes</h2>
+    <p>O Meu Livro Novo faz parte do Grupo Formar e nasceu para ser o canal de distribuição de livros escritos por autores independentes.</p>
+    <p>Nosso objetivo é oferecer um caminho completo para quem escreve: estrutura, orientação e uma vitrine para que cada obra encontre seus leitores.</p>
+   </div>
+   <blockquote>Um site completo para autores, com o respaldo de um grupo editorial.</blockquote>
+  </div>
+ </section>
 
-  <!-- COMO FUNCIONA -->
-  <section class="pillars" id="como-funciona">
-    <div class="wrap center">
-      <span class="eyebrow">Como funciona</span>
-      <h2>Do manuscrito ao leitor</h2>
-      <p class="sub">Um processo pensado para o autor independente.</p>
-      <div class="grid" style="text-align:left">
-        <div class="card"><div class="num">01</div><h3>Apresente sua obra</h3><p>Entre em contato e conte sobre o seu livro, publicado ou em produção.</p></div>
-        <div class="card"><div class="num">02</div><h3>Preparação</h3><p>Com o apoio do Grupo Formar, sua obra é preparada para distribuição.</p></div>
-        <div class="card"><div class="num">03</div><h3>Distribuição</h3><p>Seu livro ganha espaço para chegar a novos leitores.</p></div>
-      </div>
-    </div>
-  </section>
+ <section class="steps" id="como">
+  <div class="w">
+   <h2>Do manuscrito ao leitor</h2>
+   <ol>
+    <li><span>1</span><h3>Apresente sua obra</h3><p>Fale com a gente sobre o seu livro, já publicado ou em produção.</p></li>
+    <li><span>2</span><h3>Preparação</h3><p>Com o apoio do Grupo Formar, a obra é preparada para distribuição.</p></li>
+    <li><span>3</span><h3>Distribuição</h3><p>O livro ganha espaço para chegar a novos leitores.</p></li>
+   </ol>
+  </div>
+ </section>
 
-  <!-- EM BREVE + CONTATO -->
-  <section class="soon" id="contato">
-    <div class="wrap">
-      <div class="box">
-        <div>
-          <span class="eyebrow" style="color:#f3a07f">Em breve</span>
-          <h2>Nossa loja de autores está chegando</h2>
-          <p>Estamos preparando a vitrine com os livros dos nossos autores. Enquanto isso, fale com a gente para saber como fazer parte.</p>
-        </div>
-        <div class="contact">
-          <div><strong>E-mail</strong><a href="mailto:arte@grupoformar.com.br">arte@grupoformar.com.br</a></div>
-          <div><strong>Endereço</strong>Av. A B, 506 – Manoel Plaza<br>Serra – ES, 29160-450</div>
-          <a class="btn" href="mailto:arte@grupoformar.com.br?subject=Quero%20publicar%20no%20Meu%20Livro%20Novo">Enviar mensagem</a>
-        </div>
-      </div>
-    </div>
-  </section>
+ <section class="cta" id="contato">
+  <div class="w">
+   <div>
+    <h2>A loja dos nossos autores está chegando</h2>
+    <p>Estamos preparando a vitrine com os livros dos autores. Enquanto isso, fale com a gente para saber como fazer parte.</p>
+   </div>
+   <dl class="card">
+    <dt>E-mail</dt><dd><a href="mailto:arte@grupoformar.com.br">arte@grupoformar.com.br</a></dd>
+    <dt>Endereço</dt><dd>Av. A B, 506, Manoel Plaza<br>Serra, ES, 29160-450</dd>
+    <dd><a class="btn" href="mailto:arte@grupoformar.com.br?subject=Quero%20publicar%20no%20Meu%20Livro%20Novo">Enviar mensagem</a></dd>
+   </dl>
+  </div>
+ </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <img src="https://static.wixstatic.com/media/021c8d_2a34c991ee7d48a78b521849383dcd15~mv2.png" alt="Meu Livro Novo">
-    <span>© 2026 Meu Livro Novo · Uma empresa do Grupo Formar</span>
-  </div>
+ <div class="w"><span>© 2026 Meu Livro Novo</span><span>Uma empresa do Grupo Formar</span></div>
 </footer>
 
 </body>
