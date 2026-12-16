@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meu Livro Novo</title>
-<meta name="claude:search" content="Site de uma página para um projeto de distribuição de livros de autores independentes. Mostra a apresentação do projeto, um espaço para vídeo, como funciona em três etapas, vitrine de livros, perfis de autores, formulário de contato e um convite para conhecer a editora do grupo. Topo azul com logo centralizado sobre foto de biblioteca, barra de links do grupo e vídeo do YouTube. Landing page, site institucional.">
+<meta name="claude:search" content="Site de uma página para um projeto de distribuição de livros de autores independentes. Mostra a apresentação do projeto, um espaço para vídeo, como funciona em três etapas, formulário de contato e um convite para conhecer a editora do grupo. Topo azul com logo centralizado sobre foto de biblioteca, barra de links do grupo e vídeo do YouTube. Landing page, site institucional.">
 <meta name="description" content="Meu Livro Novo faz parte do Grupo Formar e é o braço de distribuição de obras escritas por autores independentes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
@@ -72,29 +72,15 @@ input,textarea{font:16px/1.4 system-ui,sans-serif;padding:12px 14px;border:1.5px
 input:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(--blue) 40%,transparent);border-color:var(--blue)}
 form .btn{border:0;cursor:pointer;justify-self:start}
 .ok{font:14px system-ui,sans-serif;color:var(--soft)}
-.head{text-align:center;max-width:640px;margin:0 auto}
-.head p{color:var(--soft);margin-top:12px;font-size:18px}
-.pill{display:inline-block;padding:6px 16px;border-radius:999px;background:light-dark(#e6ecf7,#1d2740);color:light-dark(#04226b,#9fb6e8);font:600 13px/1.4 system-ui,sans-serif;margin-bottom:14px}
-.books{background:linear-gradient(180deg,light-dark(#eef2fa,#141a28) 0%,var(--bg) 60%)}
-.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-top:44px}
-.book{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:16px 16px 22px;text-align:center;box-shadow:0 12px 30px -18px rgba(4,34,107,.35)}
-.book .art{aspect-ratio:1;background:light-dark(#eceef2,#20252f);border-radius:10px;display:grid;place-items:center}
-.cover{width:56%;aspect-ratio:2/3;border-radius:2px 6px 6px 2px;padding:10%;display:flex;flex-direction:column;justify-content:space-between;text-align:left;color:#fff;box-shadow:6px 10px 18px -6px rgba(0,0,0,.45),inset 4px 0 0 rgba(0,0,0,.18)}
-.cover b{font-size:clamp(13px,1.3vw,17px);line-height:1.1}
-.cover small{font:10px/1.2 system-ui,sans-serif;opacity:.85}
-.book h3{font-size:17px;margin:16px 0 4px}
-.book .by{font:14px system-ui,sans-serif;color:var(--soft)}
-.tag{display:inline-block;margin-top:12px;padding:4px 14px;border-radius:999px;font:600 13px system-ui,sans-serif}
-.ex{text-align:center;font:13px system-ui,sans-serif;color:var(--soft);margin-top:24px}
-.authors{background:var(--alt)}
-.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-top:44px}
-.person{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:28px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:start}
-.person .ph{width:96px;height:96px;border-radius:50%;display:grid;place-items:end center;overflow:hidden}
-.person h3{font-size:19px}
-.person .role{font:600 13px system-ui,sans-serif;color:var(--red);margin:4px 0 8px}
-.person p.bio{color:var(--soft);font-size:15px;line-height:1.5}
-.person .bk{font:13px system-ui,sans-serif;color:var(--soft);margin-top:10px}
-@media(max-width:960px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.people{grid-template-columns:minmax(0,1fr)}}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.hero .mark{animation:pop .9s cubic-bezier(.2,.7,.2,1) both}
+.hero .kick,.hero h1,.hero p.l{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+.hero .kick{animation-delay:.15s}.hero h1{animation-delay:.25s}.hero p.l{animation-delay:.4s}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero .mark,.hero .kick,.hero h1,.hero p.l{animation:none}}
+@media(max-width:860px){}
 .cta{background:var(--red);color:#fff}
 .cta .w{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,5vw,64px);align-items:center}
 .cta p{color:#ffe1e3;margin-top:16px;font-size:18px}
@@ -169,29 +155,6 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
  </section>
 
- <section class="books" id="livros">
-  <div class="w">
-   <div class="head">
-    <span class="pill">Nossos autores</span>
-    <h2>Conheça alguns livros</h2>
-    <p>Obras de autores independentes distribuídas pelo Meu Livro Novo.</p>
-   </div>
-   <div class="shelf" id="shelf"></div>
-   <p class="ex">Exemplos ilustrativos: títulos e capas serão substituídos pelos livros reais.</p>
-  </div>
- </section>
-
- <section class="authors" id="autores">
-  <div class="w">
-   <div class="head">
-    <span class="pill">Quem escreve</span>
-    <h2>Nossos autores</h2>
-    <p>Conheça as pessoas por trás das histórias.</p>
-   </div>
-   <div class="people" id="people"></div>
-   <p class="ex">Exemplos ilustrativos: fotos e biografias serão substituídas pelas dos autores reais.</p>
-  </div>
- </section>
 
  <section class="form" id="fale">
   <div class="w">
@@ -225,18 +188,13 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <footer>
  <div class="w"><span>© 2026 Meu Livro Novo · Uma empresa do Grupo Formar</span><span>Contato: <a href="mailto:arte@grupoformar.com.br">arte@grupoformar.com.br</a></span></div>
 </footer>
-<script>{const books=[
- ["Entre Marés","Autor exemplo","Romance","#0b4f8a,#2b7bc0","#e6f0fb","#0b4f8a"],
- ["O Quintal da Vó Lia","Autora exemplo","Infantil","#e9a23b,#d3202c","#fdecec","#c1121f"],
- ["Caminhos de Pedra","Autor exemplo","Contos","#2f6b3a,#7fb069","#e9f6ec","#2f6b3a"],
- ["Pequenas Coragens","Autora exemplo","Crônicas","#5b3fa0,#a77ce0","#f1ebfb","#5b3fa0"]];
-document.getElementById("shelf").innerHTML=books.map(b=>`<article class="book"><div class="art"><div class="cover" style="background:linear-gradient(160deg,${b[3]})"><b>${b[0]}</b><small>${b[1]}</small></div></div><h3>${b[0]}</h3><div class="by">${b[1]}</div><span class="tag" style="background:${b[4]};color:${b[5]}">${b[2]}</span></article>`).join("");
-const people=[
- ["Nome do autor","Romancista","Breve biografia do autor: de onde vem, o que escreve e o que inspira suas histórias.","Entre Marés","#cfd9ec"],
- ["Nome da autora","Literatura infantil","Breve biografia da autora: trajetória, formação e o público para quem escreve.","O Quintal da Vó Lia","#f3d3cf"],
- ["Nome do autor","Contista","Breve biografia do autor: experiências, temas preferidos e livros publicados.","Caminhos de Pedra","#d3e8d5"]];
-const sil=c=>`<svg viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><rect width="96" height="96" fill="${c}"/><circle cx="48" cy="38" r="17" fill="#fff" opacity=".85"/><path d="M14 96c2-20 16-32 34-32s32 12 34 32z" fill="#fff" opacity=".85"/></svg>`;
-document.getElementById("people").innerHTML=people.map(p=>`<article class="person"><div class="ph">${sil(p[4])}</div><div><h3>${p[0]}</h3><div class="role">${p[1]}</div><p class="bio">${p[2]}</p><div class="bk">Livro: ${p[3]}</div></div></article>`).join("");
+<script>{const els=document.querySelectorAll("main section:not(.hero) h2, main section:not(.hero) .w > div, .steps li, .about blockquote, form");
+if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+ els.forEach((e,i)=>{e.classList.add("rv");if(e.matches(".steps li"))e.style.transitionDelay=(Array.from(e.parentNode.children).indexOf(e)*.12)+"s"});
+ const h=document.querySelector(".hero");let t=0;addEventListener("scroll",()=>{if(t)return;t=requestAnimationFrame(()=>{t=0;const y=scrollY;if(y<h.offsetHeight)h.style.backgroundPosition="center, center calc(50% + "+(y*.35)+"px)"})},{passive:true});
+ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.15,rootMargin:"0px 0px -40px 0px"});
+ els.forEach(e=>io.observe(e));
+}
 const pl=document.getElementById("play");pl.addEventListener("click",()=>{document.getElementById("vf").innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/dk_72Gbn-j0?autoplay=1" title="Meu Livro Novo" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'});const f=document.getElementById("f");f.addEventListener("submit",e=>{e.preventDefault();document.getElementById("ok").hidden=false})}</script>
 
 </body>
