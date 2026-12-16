@@ -100,8 +100,6 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </head>
 <body>
 
-<div class="note">Layout para aprovação: textos provisórios</div>
-
 <header class="bar">
  <a href="https://www.grupoformar.com.br" target="_blank" rel="noopener">Grupo Formar</a>
  <span aria-hidden="true">·</span>
@@ -169,7 +167,7 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <label>Telefone / WhatsApp<input name="tel" type="tel" autocomplete="tel"></label>
     <label>Sobre o seu livro<textarea name="msg" rows="4" placeholder="Título, gênero, se já está publicado..."></textarea></label>
     <button class="btn" type="submit">Enviar mensagem</button>
-    <p class="ok" id="ok" hidden>Prévia: na versão final, esta mensagem será enviada à equipe.</p>
+    <p class="ok" id="ok" hidden>Seu programa de e-mail foi aberto com a mensagem pronta. Se não abriu, escreva para arte@grupoformar.com.br.</p>
    </form>
   </div>
  </section>
@@ -195,7 +193,7 @@ if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduc
  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.15,rootMargin:"0px 0px -40px 0px"});
  els.forEach(e=>io.observe(e));
 }
-const pl=document.getElementById("play");pl.addEventListener("click",()=>{document.getElementById("vf").innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/dk_72Gbn-j0?autoplay=1" title="Meu Livro Novo" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'});const f=document.getElementById("f");f.addEventListener("submit",e=>{e.preventDefault();document.getElementById("ok").hidden=false})}</script>
+const pl=document.getElementById("play");pl.addEventListener("click",()=>{document.getElementById("vf").innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/dk_72Gbn-j0?autoplay=1" title="Meu Livro Novo" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'});const f=document.getElementById("f");f.addEventListener("submit",e=>{e.preventDefault();const d=new FormData(f);const body="Nome: "+d.get("nome")+"\nE-mail: "+d.get("email")+"\nTelefone: "+d.get("tel")+"\n\n"+d.get("msg");location.href="mailto:arte@grupoformar.com.br?subject="+encodeURIComponent("Contato pelo site Meu Livro Novo")+"&body="+encodeURIComponent(body);document.getElementById("ok").hidden=false})}</script>
 
 </body>
 </html>
